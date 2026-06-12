@@ -1,0 +1,9 @@
+{
+  "Issue_Type__c": "Feedback & Feature Request",
+  "Product__c": "AI Agent",
+  "Development_Platform__c": "JavaScript",
+  "App_ID__c": "sendbird-prod-app",
+  "Subject": "Add ticket attachments to AI Agent case creation",
+  "Description": "Need the AI Agent flow to preserve uploaded evidence when creating a ticket.",
+  "Priority": "P3: General Issue"
+}

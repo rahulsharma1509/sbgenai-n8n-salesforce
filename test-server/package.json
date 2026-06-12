@@ -1,0 +1,12 @@
+{
+  "name": "contact-us-health-checker-test-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Fixture runner for the Contact Us AI Agent health checker",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

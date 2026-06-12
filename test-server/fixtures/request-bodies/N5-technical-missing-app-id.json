@@ -1,0 +1,6 @@
+{
+  "Issue_Type__c": "Technical Issue",
+  "Subject": "App ID is missing for technical issue",
+  "Description": "This payload is intentionally missing Product__c and App_ID__c to force case detection and required-field errors.",
+  "Priority": "P3: General Issue"
+}

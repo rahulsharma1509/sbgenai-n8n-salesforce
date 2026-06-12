@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sendbird.example/schemas/freeTrialSpecialCase.schema.json",
+  "title": "Free Trial Special Case",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "Issue_Type__c": {
+      "const": "Technical Issue"
+    },
+    "Product__c": {
+      "const": "Chat"
+    },
+    "Development_Platform__c": {
+      "const": "Platform API"
+    },
+    "SDK_Version__c": {
+      "type": "null"
+    },
+    "App_ID__c": {
+      "type": "string",
+      "minLength": 1
+    },
+    "Subject": {
+      "const": "Error type: Free trial couldn't be activated."
+    },
+    "Description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "Priority": {
+      "const": "P3: General Issue"
+    }
+  },
+  "required": [
+    "Issue_Type__c",
+    "Product__c",
+    "Development_Platform__c",
+    "App_ID__c",
+    "Subject",
+    "Description",
+    "Priority"
+  ]
+}

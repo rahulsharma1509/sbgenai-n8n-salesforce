@@ -1,0 +1,138 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sendbird.example/schemas/technicalWithPlatformCase.schema.json",
+  "title": "Technical Family Case With Platform",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "Issue_Type__c": {
+      "type": "string",
+      "enum": [
+        "Best Practices & Strategy Questions",
+        "Technical Issue",
+        "Feedback & Feature Request"
+      ]
+    },
+    "SDK_Version__c": {
+      "type": ["string", "null"]
+    },
+    "App_ID__c": {
+      "type": "string",
+      "minLength": 1
+    },
+    "Subject": {
+      "type": "string",
+      "minLength": 1
+    },
+    "Description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "Steps_to_Reproduce__c": {
+      "type": ["string", "null"]
+    },
+    "Priority": {
+      "type": "string",
+      "enum": [
+        "P3: General Issue",
+        "P2: Moderate impact in Production with workarounds",
+        "P1: Key functionality impaired in Production: No workarounds"
+      ]
+    }
+  },
+  "required": [
+    "Issue_Type__c",
+    "App_ID__c",
+    "Subject",
+    "Description",
+    "Priority"
+  ],
+  "oneOf": [
+    {
+      "properties": {
+        "Product__c": { "const": "Chat" },
+        "Development_Platform__c": {
+          "type": "string",
+          "enum": [
+            "Platform API",
+            "JavaScript",
+            "Android",
+            "iOS",
+            ".Net",
+            "Unity",
+            "Flutter",
+            "Unreal",
+            "Others"
+          ]
+        }
+      },
+      "required": ["Product__c", "Development_Platform__c"]
+    },
+    {
+      "properties": {
+        "Product__c": { "const": "Calls" },
+        "Development_Platform__c": {
+          "type": "string",
+          "enum": [
+            "Platform API",
+            "JavaScript",
+            "Android",
+            "iOS",
+            "React Native",
+            "Unity",
+            "Others"
+          ]
+        }
+      },
+      "required": ["Product__c", "Development_Platform__c"]
+    },
+    {
+      "properties": {
+        "Product__c": { "const": "Desk" },
+        "Development_Platform__c": {
+          "type": "string",
+          "enum": [
+            "Platform API",
+            "JavaScript",
+            "Android",
+            "iOS",
+            "Others"
+          ]
+        }
+      },
+      "required": ["Product__c", "Development_Platform__c"]
+    },
+    {
+      "properties": {
+        "Product__c": { "const": "Live" },
+        "Development_Platform__c": {
+          "type": "string",
+          "enum": [
+            "Platform API",
+            "JavaScript",
+            "Android",
+            "iOS",
+            "Others"
+          ]
+        }
+      },
+      "required": ["Product__c", "Development_Platform__c"]
+    },
+    {
+      "properties": {
+        "Product__c": { "const": "UIKit" },
+        "Development_Platform__c": {
+          "type": "string",
+          "enum": [
+            "Android",
+            "iOS",
+            "React",
+            "React Native",
+            "Others"
+          ]
+        }
+      },
+      "required": ["Product__c", "Development_Platform__c"]
+    }
+  ]
+}

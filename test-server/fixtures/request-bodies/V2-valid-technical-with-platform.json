@@ -1,0 +1,11 @@
+{
+  "Issue_Type__c": "Technical Issue",
+  "Product__c": "Chat",
+  "Development_Platform__c": "JavaScript",
+  "SDK_Version__c": "4.12.1",
+  "App_ID__c": "sendbird-prod-app",
+  "Subject": "Messages fail to send after reconnect",
+  "Description": "Users intermittently see failed_message on reconnect after a brief network drop.",
+  "Steps_to_Reproduce__c": "1. Join group channel\n2. Disable network\n3. Re-enable network\n4. Send a message",
+  "Priority": "P2: Moderate impact in Production with workarounds"
+}

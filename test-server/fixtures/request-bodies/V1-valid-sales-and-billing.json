@@ -1,0 +1,7 @@
+{
+  "Issue_Type__c": "Sales & Billing",
+  "Issue_Sub_Type__c": "Plan & Pricing Options",
+  "Product__c": "AI Agent",
+  "Subject": "Pricing questions for AI Agent rollout",
+  "Description": "Need pricing guidance before enabling AI Agent in production."
+}

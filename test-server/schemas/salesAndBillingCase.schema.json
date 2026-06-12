@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sendbird.example/schemas/salesAndBillingCase.schema.json",
+  "title": "Sales And Billing Case",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "Issue_Type__c": {
+      "const": "Sales & Billing"
+    },
+    "Issue_Sub_Type__c": {
+      "type": "string",
+      "enum": [
+        "Billing & Payment Related",
+        "Cancel Subscription",
+        "Demo Request",
+        "Enable Premium Feature(s)",
+        "Free Trial-Related Inquiries",
+        "Plan & Pricing Options",
+        "Renewals",
+        "Upgrade or Modify Plan",
+        "Usage or Overage-Related Inquiries"
+      ]
+    },
+    "Product__c": {
+      "type": "string",
+      "enum": [
+        "Business Messaging",
+        "Advanced Moderation",
+        "Salesforce Connector",
+        "Chat",
+        "Calls",
+        "Desk",
+        "Live",
+        "UIKit",
+        "Dashboard",
+        "AI Agent"
+      ]
+    },
+    "Subject": {
+      "type": "string",
+      "minLength": 1
+    },
+    "Description": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "Issue_Type__c",
+    "Issue_Sub_Type__c",
+    "Product__c",
+    "Subject",
+    "Description"
+  ]
+}

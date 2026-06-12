@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sendbird.example/schemas/technicalWithoutPlatformCase.schema.json",
+  "title": "Technical Family Case Without Platform",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "Issue_Type__c": {
+      "type": "string",
+      "enum": [
+        "Best Practices & Strategy Questions",
+        "Technical Issue",
+        "Feedback & Feature Request"
+      ]
+    },
+    "Product__c": {
+      "type": "string",
+      "enum": [
+        "Business Messaging",
+        "Advanced Moderation",
+        "Salesforce Connector",
+        "Dashboard",
+        "AI Agent"
+      ]
+    },
+    "App_ID__c": {
+      "type": "string",
+      "minLength": 1
+    },
+    "Subject": {
+      "type": "string",
+      "minLength": 1
+    },
+    "Description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "Steps_to_Reproduce__c": {
+      "type": ["string", "null"]
+    },
+    "Priority": {
+      "type": "string",
+      "enum": [
+        "P3: General Issue",
+        "P2: Moderate impact in Production with workarounds",
+        "P1: Key functionality impaired in Production: No workarounds"
+      ]
+    }
+  },
+  "required": [
+    "Issue_Type__c",
+    "Product__c",
+    "App_ID__c",
+    "Subject",
+    "Description",
+    "Priority"
+  ]
+}

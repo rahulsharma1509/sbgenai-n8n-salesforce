@@ -1,0 +1,177 @@
+{
+  "default_target": "mock",
+  "targets": {
+    "mock": "https://workflow.sdix.io/webhook/mock_create_ticket",
+    "live": "https://workflow.sdix.io/webhook/create_ticket",
+    "live_test": "https://n8n.sdix.io/webhook-test/create_ticket"
+  },
+  "schemas": [
+    {
+      "id": "salesAndBillingCase",
+      "label": "Sales And Billing Case",
+      "file": "schemas/salesAndBillingCase.schema.json"
+    },
+    {
+      "id": "technicalWithPlatformCase",
+      "label": "Technical Family Case With Platform",
+      "file": "schemas/technicalWithPlatformCase.schema.json"
+    },
+    {
+      "id": "technicalWithoutPlatformCase",
+      "label": "Technical Family Case Without Platform",
+      "file": "schemas/technicalWithoutPlatformCase.schema.json"
+    },
+    {
+      "id": "otherIssuesCase",
+      "label": "Other Issues Case",
+      "file": "schemas/otherIssuesCase.schema.json"
+    },
+    {
+      "id": "freeTrialSpecialCase",
+      "label": "Free Trial Special Case",
+      "file": "schemas/freeTrialSpecialCase.schema.json"
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "V1",
+      "group": "positive",
+      "label": "Valid Sales & Billing",
+      "description": "Sales and billing request with valid subtype and no priority.",
+      "schema_id": "salesAndBillingCase",
+      "body_file": "fixtures/request-bodies/V1-valid-sales-and-billing.json",
+      "expected": {
+        "response_contract": "salesforce_create_success",
+        "success": true,
+        "id_required": true,
+        "errors_empty": true
+      }
+    },
+    {
+      "id": "V2",
+      "group": "positive",
+      "label": "Valid Technical With Platform",
+      "description": "Technical issue for Chat with a valid platform and app ID.",
+      "schema_id": "technicalWithPlatformCase",
+      "body_file": "fixtures/request-bodies/V2-valid-technical-with-platform.json",
+      "expected": {
+        "response_contract": "salesforce_create_success",
+        "success": true,
+        "id_required": true,
+        "errors_empty": true
+      }
+    },
+    {
+      "id": "V3",
+      "group": "positive",
+      "label": "Valid Technical Without Platform",
+      "description": "Feedback request for AI Agent without platform-specific fields.",
+      "schema_id": "technicalWithoutPlatformCase",
+      "body_file": "fixtures/request-bodies/V3-valid-technical-without-platform.json",
+      "expected": {
+        "response_contract": "salesforce_create_success",
+        "success": true,
+        "id_required": true,
+        "errors_empty": true
+      }
+    },
+    {
+      "id": "V4",
+      "group": "positive",
+      "label": "Valid Other Issues",
+      "description": "Other issues case with only the fields the Dashboard shows.",
+      "schema_id": "otherIssuesCase",
+      "body_file": "fixtures/request-bodies/V4-valid-other-issues.json",
+      "expected": {
+        "response_contract": "salesforce_create_success",
+        "success": true,
+        "id_required": true,
+        "errors_empty": true
+      }
+    },
+    {
+      "id": "V5",
+      "group": "positive",
+      "label": "Valid Free Trial Special",
+      "description": "Free-trial special technical issue with locked Dashboard defaults.",
+      "schema_id": "freeTrialSpecialCase",
+      "body_file": "fixtures/request-bodies/V5-valid-free-trial-special.json",
+      "expected": {
+        "response_contract": "salesforce_create_success",
+        "success": true,
+        "id_required": true,
+        "errors_empty": true
+      }
+    },
+    {
+      "id": "N1",
+      "group": "negative",
+      "label": "Sales With Forbidden Priority",
+      "description": "Sales and billing should not carry Priority.",
+      "schema_id": "salesAndBillingCase",
+      "body_file": "fixtures/request-bodies/N1-sales-with-forbidden-priority.json",
+      "expected": {
+        "success": false,
+        "status": "validation_error",
+        "case_type": "salesAndBillingCase",
+        "forbidden_field_keys": ["Priority"]
+      }
+    },
+    {
+      "id": "N2",
+      "group": "negative",
+      "label": "Chat With Invalid Platform",
+      "description": "Chat should reject React as a development platform.",
+      "schema_id": "technicalWithPlatformCase",
+      "body_file": "fixtures/request-bodies/N2-chat-with-invalid-platform.json",
+      "expected": {
+        "success": false,
+        "status": "validation_error",
+        "case_type": "technicalWithPlatformCase",
+        "invalid_value_keys": ["Development_Platform__c"]
+      }
+    },
+    {
+      "id": "N3",
+      "group": "negative",
+      "label": "AI Agent With Forbidden Platform Field",
+      "description": "AI Agent is a non-platform product and should not carry Development_Platform__c.",
+      "schema_id": "technicalWithoutPlatformCase",
+      "body_file": "fixtures/request-bodies/N3-ai-agent-with-forbidden-platform-field.json",
+      "expected": {
+        "success": false,
+        "status": "validation_error",
+        "case_type": "technicalWithoutPlatformCase",
+        "forbidden_field_keys": ["Development_Platform__c"]
+      }
+    },
+    {
+      "id": "N4",
+      "group": "negative",
+      "label": "Other Issues With Forbidden Product",
+      "description": "Other issues should not carry Product__c.",
+      "schema_id": "otherIssuesCase",
+      "body_file": "fixtures/request-bodies/N4-other-issues-with-forbidden-product.json",
+      "expected": {
+        "success": false,
+        "status": "validation_error",
+        "case_type": "otherIssuesCase",
+        "forbidden_field_keys": ["Product__c"]
+      }
+    },
+    {
+      "id": "N5",
+      "group": "negative",
+      "label": "Technical Missing App ID",
+      "description": "Technical-family cases should require App_ID__c.",
+      "schema_id": "technicalWithoutPlatformCase",
+      "body_file": "fixtures/request-bodies/N5-technical-missing-app-id.json",
+      "expected": {
+        "success": false,
+        "status": "validation_error",
+        "case_type": "technicalFamilyUndetermined",
+        "missing_required_keys": ["Product__c", "App_ID__c"]
+      }
+    }
+  ]
+}

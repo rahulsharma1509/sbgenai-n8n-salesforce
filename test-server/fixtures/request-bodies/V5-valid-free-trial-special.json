@@ -1,0 +1,10 @@
+{
+  "Issue_Type__c": "Technical Issue",
+  "Product__c": "Chat",
+  "Development_Platform__c": "Platform API",
+  "SDK_Version__c": null,
+  "App_ID__c": "sendbird-prod-app",
+  "Subject": "Error type: Free trial couldn't be activated.",
+  "Description": "Customer could not activate the free trial from Dashboard.",
+  "Priority": "P3: General Issue"
+}
